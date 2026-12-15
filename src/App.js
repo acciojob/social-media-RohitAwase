@@ -48,8 +48,11 @@ const initialPosts = [
 
 function App() {
   const [posts, setPosts] = useState(initialPosts);
+
+  // Empty initially
   const [notifications, setNotifications] = useState([]);
 
+  // CREATE POST
   const addPost = (post) => {
     const newPost = {
       ...post,
@@ -60,35 +63,36 @@ function App() {
     setPosts((prevPosts) => [newPost, ...prevPosts]);
   };
 
+  // REACT TO POST
+  const addReaction = (postId, reactionIndex) => {
+    if (reactionIndex < 0 || reactionIndex > 3) return;
+
+    setPosts((prevPosts) =>
+      prevPosts.map((post) => {
+        if (post.id !== postId) {
+          return post;
+        }
+
+        return {
+          ...post,
+          reactions: post.reactions.map((count, index) =>
+            index === reactionIndex ? count + 1 : count,
+          ),
+        };
+      }),
+    );
+  };
+
+  // EDIT POST
   const editPost = (updatedPost) => {
-    setPosts((prev) =>
-      prev.map((post) =>
+    setPosts((prevPosts) =>
+      prevPosts.map((post) =>
         post.id === updatedPost.id ? { ...post, ...updatedPost } : post,
       ),
     );
   };
 
-  const addReaction = (postId, reactionIndex) => {
-    if (reactionIndex === 4) return;
-
-    setPosts((prevPosts) =>
-      prevPosts.map((post) => {
-        if (post.id === postId) {
-          const updatedReactions = [...post.reactions];
-
-          updatedReactions[reactionIndex] += 1;
-
-          return {
-            ...post,
-            reactions: updatedReactions,
-          };
-        }
-
-        return post;
-      }),
-    );
-  };
-
+  // REFRESH NOTIFICATIONS
   const refreshNotifications = () => {
     setNotifications([
       { id: 1, message: "Alex liked your post." },

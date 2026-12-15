@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 function PostCard({ post, users, addReaction }) {
-  const author = users.find((user) => user.id === post.userId);
+  const author = users.find((user) => user.id === Number(post.userId));
 
   const reactions = ["👍", "❤️", "🚀", "😂", "🔥"];
 
@@ -16,7 +16,11 @@ function PostCard({ post, users, addReaction }) {
 
       <div className="reactions">
         {reactions.map((reaction, index) => (
-          <button key={index} onClick={() => addReaction(post.id, index)}>
+          <button
+            type="button"
+            key={index}
+            onClick={() => addReaction(post.id, index)}
+          >
             {reaction} {post.reactions[index]}
           </button>
         ))}

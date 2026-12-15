@@ -13,9 +13,9 @@ function PostForm({ users, addPost }) {
     }
 
     addPost({
-      title,
+      title: title.trim(),
       userId: Number(author),
-      content,
+      content: content.trim(),
     });
 
     setTitle("");
@@ -24,7 +24,7 @@ function PostForm({ users, addPost }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="post-form">
+    <form className="post-form" onSubmit={handleSubmit}>
       <h2>Create Post</h2>
 
       <input
