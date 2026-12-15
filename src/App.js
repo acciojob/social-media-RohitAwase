@@ -57,7 +57,7 @@ function App() {
       reactions: [0, 0, 0, 0, 0],
     };
 
-    setPosts((prev) => [newPost, ...prev]);
+    setPosts((prevPosts) => [newPost, ...prevPosts]);
   };
 
   const editPost = (updatedPost) => {
@@ -71,17 +71,21 @@ function App() {
   const addReaction = (postId, reactionIndex) => {
     if (reactionIndex === 4) return;
 
-    setPosts((prev) =>
-      prev.map((post) =>
-        post.id === postId
-          ? {
-              ...post,
-              reactions: post.reactions.map((count, index) =>
-                index === reactionIndex ? count + 1 : count,
-              ),
-            }
-          : post,
-      ),
+    setPosts((prevPosts) =>
+      prevPosts.map((post) => {
+        if (post.id === postId) {
+          const updatedReactions = [...post.reactions];
+
+          updatedReactions[reactionIndex] += 1;
+
+          return {
+            ...post,
+            reactions: updatedReactions,
+          };
+        }
+
+        return post;
+      }),
     );
   };
 
