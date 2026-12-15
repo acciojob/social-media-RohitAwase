@@ -1,6 +1,6 @@
 import React from "react";
 
-function Notifications({ notifications, refreshNotifications }) {
+function Notifications({ notifications = [], refreshNotifications }) {
   return (
     <div>
       <h2>Notifications</h2>
@@ -10,9 +10,10 @@ function Notifications({ notifications, refreshNotifications }) {
       </button>
 
       <section className="notificationsList">
-        {notifications.map((notification) => (
-          <div key={notification.id}>{notification.message}</div>
-        ))}
+        {Array.isArray(notifications) &&
+          notifications.map((notification) => (
+            <div key={notification.id}>{notification.message}</div>
+          ))}
       </section>
     </div>
   );
