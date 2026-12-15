@@ -1,5 +1,5 @@
 import React from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import PostCard from "../components/PostCard";
 
 function UserPosts({ users, posts, addReaction }) {
@@ -16,15 +16,29 @@ function UserPosts({ users, posts, addReaction }) {
   return (
     <section>
       <h2>{user.name}'s Posts</h2>
+      
+      <ul className="users-list">
+        {users.map((user) => (
+          <li key={user.id}>
+            <Link to={`/users/${user.id}`}>{user.name}</Link>
+          </li>
+        ))}
+      </ul>
 
-      {userPosts.map((post) => (
-        <PostCard
-          key={post.id}
-          post={post}
-          users={users}
-          addReaction={addReaction}
-        />
-      ))}
+      {userPosts.length === 0 ? (
+        <p>No posts available for this user.</p>
+      ) : (
+        userPosts.map((post) => (
+          <PostCard
+            key={post.id}
+            post={post}
+            users={users}
+            addReaction={addReaction}
+          />
+        ))
+      )}
+
+      <Link to="/users">Back to Users</Link>
     </section>
   );
 }
