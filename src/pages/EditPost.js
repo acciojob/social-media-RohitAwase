@@ -5,7 +5,7 @@ function EditPost({ posts, editPost }) {
   const { postId } = useParams();
   const navigate = useNavigate();
 
-  const post = posts.find((post) => post.id === Number(postId));
+  const post = posts.find((item) => String(item.id) === String(postId));
 
   const [title, setTitle] = useState(post?.title || "");
   const [content, setContent] = useState(post?.content || "");
@@ -17,11 +17,13 @@ function EditPost({ posts, editPost }) {
   const handleSave = (e) => {
     e.preventDefault();
 
-    editPost({
+    const updatedPost = {
       ...post,
-      title,
-      content,
-    });
+      title: title.trim(),
+      content: content.trim(),
+    };
+
+    editPost(updatedPost);
 
     navigate(`/posts/${post.id}`);
   };
@@ -32,6 +34,7 @@ function EditPost({ posts, editPost }) {
 
       <input
         id="postTitle"
+        type="text"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         required

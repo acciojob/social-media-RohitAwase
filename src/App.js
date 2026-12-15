@@ -49,35 +49,47 @@ const initialPosts = [
 function App() {
   const [posts, setPosts] = useState(initialPosts);
 
-  // Empty initially
+  // Notifications must initially be empty.
   const [notifications, setNotifications] = useState([]);
 
   // CREATE POST
-  const addPost = (post) => {
+  const addPost = (postData) => {
     const newPost = {
-      ...post,
+      ...postData,
       id: Date.now(),
       reactions: [0, 0, 0, 0, 0],
     };
 
-    setPosts((prevPosts) => [newPost, ...prevPosts]);
+    setPosts((currentPosts) => [newPost, ...currentPosts]);
   };
 
-  // REACT TO POST
+  // ADD REACTION
   const addReaction = (postId, reactionIndex) => {
-    if (reactionIndex < 0 || reactionIndex > 3) return;
+    if (
+      typeof reactionIndex !== "number" ||
+      reactionIndex < 0 ||
+      reactionIndex > 3
+    ) {
+      return;
+    }
 
-    setPosts((prevPosts) =>
-      prevPosts.map((post) => {
-        if (post.id !== postId) {
+    setPosts((currentPosts) =>
+      currentPosts.map((post) => {
+        if (String(post.id) !== String(postId)) {
           return post;
         }
 
+        const currentReactions = Array.isArray(post.reactions)
+          ? post.reactions
+          : [0, 0, 0, 0, 0];
+
+        const updatedReactions = currentReactions.map((count, index) =>
+          index === reactionIndex ? count + 1 : count,
+        );
+
         return {
           ...post,
-          reactions: post.reactions.map((count, index) =>
-            index === reactionIndex ? count + 1 : count,
-          ),
+          reactions: updatedReactions,
         };
       }),
     );
@@ -85,19 +97,36 @@ function App() {
 
   // EDIT POST
   const editPost = (updatedPost) => {
-    setPosts((prevPosts) =>
-      prevPosts.map((post) =>
-        post.id === updatedPost.id ? { ...post, ...updatedPost } : post,
-      ),
+    setPosts((currentPosts) =>
+      currentPosts.map((post) => {
+        if (String(post.id) === String(updatedPost.id)) {
+          return {
+            ...post,
+            title: updatedPost.title,
+            content: updatedPost.content,
+          };
+        }
+
+        return post;
+      }),
     );
   };
 
   // REFRESH NOTIFICATIONS
   const refreshNotifications = () => {
     setNotifications([
-      { id: 1, message: "Alex liked your post." },
-      { id: 2, message: "Sarah commented on a post." },
-      { id: 3, message: "John published a new post." },
+      {
+        id: 1,
+        message: "Alex liked your post.",
+      },
+      {
+        id: 2,
+        message: "Sarah commented on your post.",
+      },
+      {
+        id: 3,
+        message: "John published a new post.",
+      },
     ]);
   };
 

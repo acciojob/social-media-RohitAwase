@@ -1,11 +1,11 @@
 import React from "react";
 
-function Notifications({ notifications, refreshNotifications }) {
+function Notifications({ notifications = [], refreshNotifications }) {
   return (
     <section>
       <h2>Notifications</h2>
 
-      <button className="button" type="button" onClick={refreshNotifications}>
+      <button type="button" className="button" onClick={refreshNotifications}>
         Refresh Notifications
       </button>
 
