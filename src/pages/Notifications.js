@@ -1,8 +1,8 @@
 import React from "react";
 
-function Notifications({ notifications = [], refreshNotifications }) {
+function Notifications({ notifications, refreshNotifications }) {
   return (
-    <section>
+    <div>
       <h2>Notifications</h2>
 
       <button type="button" className="button" onClick={refreshNotifications}>
@@ -10,12 +10,11 @@ function Notifications({ notifications = [], refreshNotifications }) {
       </button>
 
       <section className="notificationsList">
-        {notifications.length > 0 &&
-          notifications.map((notification) => (
-            <div key={notification.id}>{notification.message}</div>
-          ))}
+        {notifications.map((notification) => (
+          <div key={notification.id}>{notification.message}</div>
+        ))}
       </section>
-    </section>
+    </div>
   );
 }
 

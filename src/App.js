@@ -114,20 +114,13 @@ function App() {
 
   // REFRESH NOTIFICATIONS
   const refreshNotifications = () => {
-    setNotifications([
-      {
-        id: 1,
-        message: "Alex liked your post.",
-      },
-      {
-        id: 2,
-        message: "Sarah commented on your post.",
-      },
-      {
-        id: 3,
-        message: "John published a new post.",
-      },
-    ]);
+    const newNotifications = [
+      { id: 1, message: "Alex liked your post." },
+      { id: 2, message: "Sarah commented on your post." },
+      { id: 3, message: "John published a new post." },
+    ];
+
+    setNotifications(newNotifications);
   };
 
   return (
