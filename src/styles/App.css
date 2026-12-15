@@ -1,1 +1,133 @@
 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f5f9;
+  color: #222;
+}
+
+.App {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #6c5ce7;
+  font-size: 36px;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  padding: 18px;
+  background: #222;
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.navbar a:hover {
+  color: #a29bfe;
+}
+
+.post-form,
+.edit-form,
+.post {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+button,
+.button {
+  display: inline-block;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #6c5ce7;
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+  margin: 5px 5px 5px 0;
+}
+
+button:hover,
+.button:hover {
+  background: #5544c9;
+}
+
+.posts-list {
+  margin-top: 30px;
+}
+
+.reactions {
+  margin: 15px 0;
+}
+
+.reactions button {
+  background: #eee;
+  color: #222;
+}
+
+.reactions button:hover {
+  background: #ddd;
+}
+
+.users-list {
+  background: white;
+  padding: 25px 45px;
+  border-radius: 8px;
+}
+
+.users-list li {
+  padding: 12px;
+}
+
+.users-list a {
+  color: #6c5ce7;
+  text-decoration: none;
+}
+
+.notificationsList div {
+  background: white;
+  padding: 15px;
+  margin-top: 12px;
+  border-radius: 6px;
+}
+
